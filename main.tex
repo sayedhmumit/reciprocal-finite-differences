@@ -1,0 +1,196 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\numberwithin{equation}{section}
+\subjclass[2020]{39A70, 97D40}
+\keywords{finite differences, reciprocal sequences, falling factorials, polynomial sequences, recurrence relations, mathematics education}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Deltaop}{\Delta}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\title[Reciprocal fractions and constant differences]{From Reciprocal Fractions to Constant Differences:\\ A Pedagogical Journey to $\Deltaop^2 a_n=2d^2$}
+\author{Sayed Huzaifa Mumit}
+\address{University of Science and Technology Chittagong, Bangladesh}
+\email{huzaifamumit2004@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0000-0003-1048-4072}{0000-0003-1048-4072}.}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A numerical exploration of squares on arithmetic progressions leads to a constant second finite difference. This note develops the observation from the forward-difference operator and contrasts it with reciprocal sequences, whose successive differences remain nonconstant rational functions. The discussion extends to polynomial sequences, falling factorials, and a recurrence with a repeated characteristic root. A short classroom activity connects the algebraic pattern with the geometry of square numbers.
+\end{abstract}
+\maketitle
+\section{Motivation: an observed pattern}
+Consider the squares of consecutive even and odd integers. For the even integers, the sequence begins
+\[
+0,\ 4,\ 16,\ 36,\ 64,\ 100,\ldots,
+\]
+while for the odd integers it begins
+\[
+1,\ 9,\ 25,\ 49,\ 81,\ 121,\ldots.
+\]
+In both cases, the first differences form an arithmetic progression, and the second differences are constant. The same pattern appears for any arithmetic progression of inputs, not only for even or odd integers. This note gives a concise proof, then places the observation beside a contrasting calculation with reciprocals.
+\section{Forward differences}
+Let $(a_n)_{n\geq 0}$ be a sequence. Its forward difference is
+\[
+\Deltaop a_n=a_{n+1}-a_n,
+\]
+and its second forward difference is
+\[
+\Deltaop^2a_n=\Deltaop(\Deltaop a_n)
+=a_{n+2}-2a_{n+1}+a_n.
+\]
+Higher differences are defined by iteration. For a function $f$ on the positive integers, the same notation will be used whenever the expressions are defined.
+\section{Squares and constant second differences}
+\begin{proposition}\label{prop:squares}
+Let $c,d\in\mathbb R$ with $d\ne0$, and define
+\[
+ a_n=(c+nd)^2,\qquad n=0,1,2,\ldots.
+\]
+Then
+\[
+ \Deltaop^2a_n=2d^2
+\]
+for every $n\geq0$. In particular, the second difference is independent of both $n$ and $c$.
+\end{proposition}
+\begin{proof}
+Expanding gives
+\[
+ a_n=d^2n^2+2cdn+c^2.
+\]
+Consequently,
+\[
+ \Deltaop a_n=d^2(2n+1)+2cd,
+\]
+which is affine in $n$. Taking one more difference yields
+\[
+ \Deltaop^2a_n=2d^2.
+\]
+\end{proof}
+\begin{corollary}\label{cor:polynomial}
+Let $p(x)$ be a polynomial of degree $k\geq1$ with leading coefficient $A\ne0$, and let
+\[
+ a_n=p(c+nd),\qquad d\ne0.
+\]
+Then
+\[
+ \Deltaop^k a_n=A\,k!\,d^k,
+\]
+which is constant. For every integer $j$ with $0\leq j<k$, the sequence $\Deltaop^j a_n$ is nonconstant.
+\end{corollary}
+\begin{proof}
+As a polynomial in $n$, $a_n$ has degree $k$ and leading coefficient $Ad^k$. If $q(n)$ has degree $m\geq1$ and leading coefficient $B$, then
+\[
+ q(n+1)-q(n)=Bm n^{m-1}+\text{terms of lower degree}.
+\]
+Thus one application of $\Deltaop$ lowers the degree by one and multiplies the leading coefficient by the former degree. Iterating this observation, after $j$ differences the degree is $k-j$ and the leading coefficient is
+\[
+ Ad^k\,\frac{k!}{(k-j)!}.
+\]
+This coefficient is nonzero. Hence the differences of orders $j<k$ are nonconstant, while after $k$ differences the result is the constant $Ak!d^k$.
+\end{proof}
+\begin{remark}
+The assumption $d\ne0$ is essential for the degree statement: if $d=0$, the sequence is constant. The condition $A\ne0$ is essential because it identifies the actual degree of the polynomial.
+\end{remark}
+\section{The reciprocal contrast}
+For $n\geq1$, set $b_n=1/n$. Direct calculation gives
+\[
+ \Deltaop b_n=\frac{1}{n+1}-\frac1n
+ =-\frac{1}{n(n+1)},
+\]
+and
+\[
+ \Deltaop^2b_n
+ =-\frac{1}{(n+1)(n+2)}+\frac{1}{n(n+1)}
+ =\frac{2}{n(n+1)(n+2)}.
+\]
+More generally, for every integer $k\geq0$,
+\begin{equation}\label{eq:reciprocal-diff}
+ \Deltaop^k\!\left(\frac1n\right)
+ =\frac{(-1)^k k!}{n(n+1)\cdots(n+k)}.
+\end{equation}
+This identity follows by induction on $k$: subtracting the expression at $n$ from the expression at $n+1$ combines the two fractions over the common denominator $n(n+1)\cdots(n+k+1)$ and produces the factor $-(k+1)$.
+For each fixed $k$, the right-hand side of \eqref{eq:reciprocal-diff} is a nonzero rational function of $n$ and tends to zero as $n\to\infty$. It therefore cannot be a constant sequence. Thus the reciprocal sequence does not terminate in a constant finite difference, in contrast with a polynomial sequence of finite degree.
+The same calculation extends to reciprocal products. Write
+\[
+ \rise{n}{k}=n(n+1)\cdots(n+k-1),\qquad k\geq1.
+\]
+Then
+\begin{equation}\label{eq:reciprocal-product}
+ \Deltaop\left(\frac{1}{\rise{n}{k}}\right)
+ =-\frac{k}{\rise{n}{k+1}}.
+\end{equation}
+Repeated application gives
+\[
+ \Deltaop^j\left(\frac{1}{\rise{n}{k}}\right)
+ =\frac{(-1)^j\,k(k+1)\cdots(k+j-1)}{\rise{n}{k+j}},
+ \qquad j\geq0,
+\]
+where the empty product for $j=0$ is $1$. These differences also remain nonzero rational functions and tend to zero with $n$.
+\section{Falling factorials and the general pattern}
+The polynomial analogue of the reciprocal products is the falling factorial
+\[
+ \fall{n}{k}=n(n-1)\cdots(n-k+1),\qquad k\geq1.
+\]
+It satisfies the simple identity
+\begin{equation}\label{eq:falling}
+ \Deltaop\fall{n}{k}=k\fall{n}{k-1},
+\end{equation}
+with $\fall{n}{0}=1$. Hence
+\[
+ \Deltaop^j\fall{n}{k}
+ =\frac{k!}{(k-j)!}\fall{n}{k-j}
+ \quad(0\leq j\leq k),
+ \qquad
+ \Deltaop^{k+1}\fall{n}{k}=0.
+\]
+In particular, $\Deltaop^k\fall{n}{k}=k!$. Falling factorials therefore play for finite differences the role that monomials play for ordinary differentiation. Equations \eqref{eq:reciprocal-product} and \eqref{eq:falling} display a useful parallel: polynomial products descend in degree under differences, while reciprocal rising products acquire longer denominators.
+\section{A recurrence and its repeated root}
+The condition that the second difference is a constant $C$ can be rewritten as
+\[
+ a_n-2a_{n-1}+a_{n-2}=C,\qquad n\geq2,
+\]
+or equivalently
+\begin{equation}\label{eq:recurrence}
+ a_n=2a_{n-1}-a_{n-2}+C.
+\end{equation}
+The homogeneous recurrence has characteristic polynomial
+\[
+ x^2-2x+1=(x-1)^2.
+\]
+A nonzero characteristic root $r$ of multiplicity $m$ contributes the solutions
+\[
+ r^n,\ nr^n,\ n^2r^n,\ldots,n^{m-1}r^n
+\]
+to the homogeneous recurrence. In the present case the root $r=1$ has multiplicity two, so the homogeneous solutions are $1$ and $n$. A particular solution of \eqref{eq:recurrence} is $Cn(n-1)/2$. Therefore
+\[
+ a_n=\alpha+\beta n+\frac{C}{2}n(n-1),
+\]
+which is a quadratic polynomial in $n$ and has constant second difference $C$. For Proposition~\ref{prop:squares}, $C=2d^2$.
+\section{A classroom connection: the square-number gnomon}
+The algebraic identity
+\[
+ (n+1)^2-n^2=2n+1
+\]
+has a direct geometric interpretation. An $(n+1)\times(n+1)$ square can be formed from an $n\times n$ square by adding an L-shaped border, or gnomon, containing $2n+1$ unit squares. The successive gnomon sizes are therefore
+\[
+ 1,\ 3,\ 5,\ 7,\ldots,
+\]
+whose first differences are all $2$.
+A short classroom activity is to ask students to draw the first four square arrays, shade the added L-shaped border at each step, and record the number of added unit squares. Students then compare the numerical table with the identity above and explain why the second difference of the square numbers is constant. Replacing $n$ by $c+nd$ in the algebraic argument extends the same pattern to squares sampled along any arithmetic progression.
+\section{Position in the literature}
+The finite-difference and interpolation theory underlying these identities is classical; the purpose of this note is to make the route from numerical observation to proof explicit and to show how the pattern extends to reciprocal products, falling factorials, and recurrences. Newton's interpolation work is relevant both in Book III, Lemma V of the \emph{Principia} and in the \emph{Methodus Differentialis}, printed in 1711; standard systematic treatments include Jord{\'a}n and Milne-Thomson, while Graham, Knuth, and Patashnik provide a modern exposition of finite calculus \cite{NewtonPrincipia,NewtonMethodus,Jordan,MilneThomson,GKP}.
+\section*{Acknowledgements and AI-use disclosure}
+A generative AI tool was used to assist with manuscript restructuring, language editing, LaTeX preparation, and bibliographic discovery. The author is responsible for the final text, mathematical arguments, and references.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
