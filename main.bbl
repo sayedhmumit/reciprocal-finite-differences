@@ -1,0 +1,35 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{GKP}
+Ronald~L. Graham, Donald~E. Knuth, and Oren Patashnik, \emph{Concrete
+  mathematics: A foundation for computer science}, 2 ed., Addison-Wesley,
+  Reading, Massachusetts, 1994.
+
+\bibitem{Jordan}
+Charles Jord{\'a}n, \emph{Calculus of finite differences}, Hungarian Agent
+  Eggenberger Book-Shop, Budapest, 1939, Third edition published in 1965 by
+  Chelsea Publishing Company, New York.
+
+\bibitem{MilneThomson}
+Louis~Melville Milne-Thomson, \emph{The calculus of finite differences},
+  Macmillan, London, 1933.
+
+\bibitem{NewtonMethodus}
+Isaac Newton, \emph{Methodus differentialis}, Analysis per Quantitatum Series,
+  Fluxiones, ac Differentias: cum Enumeratione Linearum Tertii Ordinis (William
+  Jones, ed.), Ex Officina Pearsoniana, London, 1711, The volume's preface
+  attributes the treatise to Newton.
+
+\bibitem{NewtonPrincipia}
+\bysame, \emph{Philosophiae naturalis principia mathematica}, 3 ed., William
+  and John Innys, London, 1726, Book III, Lemma V; interpolation by finite
+  differences.
+
+\end{thebibliography}
